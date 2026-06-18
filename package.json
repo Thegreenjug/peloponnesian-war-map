@@ -1,0 +1,10 @@
+{
+  "name": "peloponnesian-war-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static interactive timeline map for the Peloponnesian War.",
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File ./start-map.ps1",
+    "test": "node smoke-test.js"
+  }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Peloponnesian War - Interactive Map</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+
+    <!-- noUiSlider for timeline -->
+    <link rel="stylesheet" href="vendor/nouislider/nouislider.min.css" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="dependency-alert" class="startup-alert" hidden></div>
+
+    <div id="app">
+        <!-- Header -->
+        <header id="header">
+            <h1>The Peloponnesian War</h1>
+            <div class="header-tools" aria-label="Map controls">
+                <label class="search-field">
+                    <span>Search</span>
+                    <input id="event-search" type="search" placeholder="Event, place, person" autocomplete="off" />
+                </label>
+                <button id="clear-search-btn" class="tool-btn" type="button" hidden>Clear</button>
+                <button id="fit-visible-btn" class="tool-btn" type="button">Fit</button>
+                <button id="clear-filters-btn" class="tool-btn strong" type="button">Reset</button>
+            </div>
+            <div class="header-stats" aria-label="Map status">
+                <span><strong id="event-count">0/0</strong> events</span>
+                <span><strong id="city-count">0</strong> cities</span>
+                <span><strong id="route-count">0</strong> routes</span>
+                <span id="data-status">Checking data</span>
+            </div>
+            <p class="subtitle">431–404 BC • Interactive Timeline Map</p>
+        </header>
+
+        <!-- Main Map Container -->
+        <div id="map-container">
+            <div id="map"></div>
+
+            <!-- Legend Panel -->
+            <div id="legend" class="panel">
+                <h3>Factions</h3>
+                <div class="legend-items">
+                    <label class="legend-item">
+                        <input type="checkbox" data-faction="athens" checked />
+                        <span class="marker athens"></span>
+                        <span>Athens & Allies</span>
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" data-faction="sparta" checked />
+                        <span class="marker sparta"></span>
+                        <span>Sparta & Allies</span>
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" data-faction="persia" checked />
+                        <span class="marker persia"></span>
+                        <span>Persian Empire</span>
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" data-faction="neutral" checked />
+                        <span class="marker neutral"></span>
+                        <span>Neutral / Other</span>
+                    </label>
+                </div>
+
+                <h3>Event Types</h3>
+                <div class="legend-items">
+                    <label class="legend-item">
+                        <input type="checkbox" data-type="battle" checked />
+                        <span class="icon">⚔️</span>
+                        <span>Battles</span>
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" data-type="siege" checked />
+                        <span class="icon">🏰</span>
+                        <span>Sieges</span>
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" data-type="political" checked />
+                        <span class="icon">📜</span>
+                        <span>Political Events</span>
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" data-type="expedition" checked />
+                        <span class="icon">⛵</span>
+                        <span>Expeditions</span>
+                    </label>
+                </div>
+
+                <h3>Overlays</h3>
+                <div class="legend-items">
+                    <label class="legend-item">
+                        <input type="checkbox" id="toggle-territories" />
+                        <span class="icon">🗺️</span>
+                        <span>Alliance Territories</span>
+                    </label>
+                    <label class="legend-item">
+                        <input type="checkbox" id="toggle-routes" />
+                        <span class="icon">➡️</span>
+                        <span>Military Routes</span>
+                    </label>
+                </div>
+
+                <h3>Place Names</h3>
+                <div class="legend-items name-toggle">
+                    <button class="name-btn active" data-names="ancient">Ancient</button>
+                    <button class="name-btn" data-names="modern">Modern</button>
+                    <button class="name-btn" data-names="greek">Greek</button>
+                </div>
+            </div>
+
+            <!-- Event Browser -->
+            <div id="event-list-panel" class="panel">
+                <div class="panel-heading">
+                    <h3>Events</h3>
+                    <span><span id="visible-count">0</span> visible</span>
+                </div>
+                <div id="event-list"></div>
+            </div>
+
+            <!-- Info Panel -->
+            <div id="info-panel" class="panel">
+                <button id="close-panel" aria-label="Close">×</button>
+                <div id="info-content">
+                    <p class="hint">Click an event marker to see details</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Controls -->
+        <div id="timeline-container">
+            <div id="phase-indicator">
+                <span id="current-phase">All Phases</span>
+            </div>
+            <div id="year-display">
+                <span id="start-year">432 BC</span>
+                <span id="end-year">404 BC</span>
+            </div>
+            <div id="timeline-slider"></div>
+            <div id="phase-labels">
+                <span data-phase="1">Archidamian War</span>
+                <span data-phase="2">Argive War</span>
+                <span data-phase="3">Sicilian Expedition</span>
+                <span data-phase="4">Decelean War</span>
+            </div>
+            <div id="playback-controls">
+                <button id="play-btn" title="Play timeline">▶</button>
+                <button id="reset-btn" title="Reset">↺</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="vendor/leaflet/leaflet.js"></script>
+
+    <!-- noUiSlider -->
+    <script src="vendor/nouislider/nouislider.min.js"></script>
+
+    <!-- Event Data -->
+    <script src="events.js"></script>
+
+    <!-- Main Application -->
+    <script src="app.js"></script>
+</body>
+</html>
